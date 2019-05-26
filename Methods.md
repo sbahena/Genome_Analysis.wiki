@@ -43,12 +43,12 @@ For the quality control of the raw data _FastQC_ was used.
   
    **DNA_trimmed:**
 
-    >fastqc SRR4342129_1.paired.trimmed.fastq.gz  SRR4342129_2.paired.trimmed.fastq.gz 
+   >fastqc SRR4342129_1.paired.trimmed.fastq.gz  SRR4342129_2.paired.trimmed.fastq.gz 
     SRR4342133_1.paired.trimmed.fastq.gz  
     SRR4342133_2.paired.trimmed.fastq.gz -o /home/silvi/results/results_fastqc/DNA_fastqc_result
 
    **RNA_trimmed:**
-    >fastqc SRR4342137_out_1P.fastq.gz  SRR4342137_out_2P.fastq.gz  SRR4342139_out_1P.fastq.gz  SRR4342139_out_2P.fastq.gz 
+   >fastqc SRR4342137_out_1P.fastq.gz  SRR4342137_out_2P.fastq.gz  SRR4342139_out_1P.fastq.gz  SRR4342139_out_2P.fastq.gz 
     SRR4342137_out_1U.fastq.gz  SRR4342137_out_2U.fastq.gz  SRR4342139_out_1U.fastq.gz  SRR4342139_out_2U.fastq.gz -o 
     /home/silvi/results/results_fastqc/RNA_fastqc_results/RNA_trimmed
 
@@ -56,10 +56,10 @@ For the quality control of the raw data _FastQC_ was used.
 
   Due the [result] obtained by FastQ for the RNA samples, trimming was done as follows: 
 
-    >trimmomatic PE -threads 4 SRR4342137.1.fastq.gz  SRR4342137.2.fastq.gz -baseout 
+   >trimmomatic PE -threads 4 SRR4342137.1.fastq.gz  SRR4342137.2.fastq.gz -baseout 
     /home/silvi/results/results_trimming_RNA/SRR4342137_out.fastq.gz LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:50
 
-    >trimmomatic PE -threads 4 SRR4342139.1.fastq.gz  SRR4342139.2.fastq.gz -baseout 
+   >trimmomatic PE -threads 4 SRR4342139.1.fastq.gz  SRR4342139.2.fastq.gz -baseout 
     /home/silvi/results/results_trimming_RNA/SRR4342139_out.fastq.gz LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:50
 
 _Set values, as define in the Trimmomatic Manual:_
@@ -74,3 +74,33 @@ _Set values, as define in the Trimmomatic Manual:_
 **MINLEN:** DIscards reads that have less the 50 bases 
 
 _+The article specifies these values._
+
+
+###  **>DNA assembly: Megahit** 
+
+Megahit is an assembler especially for large and complex metagenomic reads.
+
+[Script- SRR4342129](https://github.com/sbahena/Genome_Analysis/blob/master/code/Megahit_2119.sh)
+
+[Script- SRR4342133](https://github.com/sbahena/Genome_Analysis/blob/master/code/Megahit_2133.sh)
+
+
+>megahit -1 ~input_1.paired.trimmed.fastq.gz -2 ~/input_2.paired.trimmed.fastq.gz --kmin-1pass --k-min 65 --k-max 105  
+    --k-step 10 -o  ~/output
+
+Set values:
+
+--kmin-1pass to reduce memory usage.
+
+_+The article specifies these values: k-min,k-max and k-step._
+
+
+###  **>Assembly evaluation: MetaQuast** 
+
+MetaQuast is a variant of Quast which evaluates the quality of new generated assemblies. One characteristic of Quast is that it does not require reference genome. This is useful in metagenomic analysis because most of the genomes are from uncultivated microorganism.
+
+[Script- SRR4342129](https://github.com/sbahena/Genome_Analysis/blob/master/code/Metaquast_2119.sh)
+
+[Script- SRR4342133](https://github.com/sbahena/Genome_Analysis/blob/master/code/Metaquast_2133.sh)
+
+>metaquast.py  ~/input/final.contigs.fa -o ~/output -t 2 -1 ~/raw_data/DNA_trimmed_1 -2 ~/raw_data/DNA_trimmed_2
