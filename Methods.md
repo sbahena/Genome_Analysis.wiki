@@ -51,3 +51,26 @@ For the quality control of the raw data _FastQC_ was used.
     >fastqc SRR4342137_out_1P.fastq.gz  SRR4342137_out_2P.fastq.gz  SRR4342139_out_1P.fastq.gz  SRR4342139_out_2P.fastq.gz 
     SRR4342137_out_1U.fastq.gz  SRR4342137_out_2U.fastq.gz  SRR4342139_out_1U.fastq.gz  SRR4342139_out_2U.fastq.gz -o 
     /home/silvi/results/results_fastqc/RNA_fastqc_results/RNA_trimmed
+
+* **Trimming RNA**
+
+  Due the [result] obtained by FastQ for the RNA samples, trimming was done as follows: 
+
+    >trimmomatic PE -threads 4 SRR4342137.1.fastq.gz  SRR4342137.2.fastq.gz -baseout 
+    /home/silvi/results/results_trimming_RNA/SRR4342137_out.fastq.gz LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:50
+
+    >trimmomatic PE -threads 4 SRR4342139.1.fastq.gz  SRR4342139.2.fastq.gz -baseout 
+    /home/silvi/results/results_trimming_RNA/SRR4342139_out.fastq.gz LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:50
+
+_Set values, as define in the Trimmomatic Manual:_
+
+
+**LEADING:** Remove all bases with a basequality lower than 3 beginning from the 5' end.
+
+**TRAILING:** Remove all bases with a basequality lower than 3 beginning from the 3' end.
+
+**SLIDINGWINDOW:** If the average quality of 4 bases side-by-side falls below 15 trimm the read 
+
+**MINLEN:** DIscards reads that have less the 50 bases 
+
+_+The article specifies these values._
