@@ -34,8 +34,18 @@ For the development of this project two subset of DNA and their correspondent RN
 | Published   | 09/10/2016          | 09/10/2016          |
 
 ###  **>Reads quality control**
-Before the assemble could be performed a quality control of the raw data is necessary. This analysis determinates if the data is good enough for the following methods as well as indicate which parts could be remove, so the quality of the raw data can be improved. 
+Before the assembly could be performed a quality control of the raw data is necessary. This analysis determinates if the data is good enough for the following methods as well as indicates which parts could be remove, so the quality of the raw data can be improved. 
 
 For the quality control of the raw data _FastQC_ was used. 
                       
 * **FastQC**
+  
+   **DNA_trimmed:**
+
+    >fastqc SRR4342129_1.paired.trimmed.fastq.gz  SRR4342129_2.paired.trimmed.fastq.gz SRR4342133_1.paired.trimmed.fastq.gz  
+    SRR4342133_2.paired.trimmed.fastq.gz -o /home/silvi/results/results_fastqc/DNA_fastqc_result
+
+   **RNA_trimmed:**
+    >fastqc SRR4342137_out_1P.fastq.gz  SRR4342137_out_2P.fastq.gz  SRR4342139_out_1P.fastq.gz  SRR4342139_out_2P.fastq.gz 
+    SRR4342137_out_1U.fastq.gz  SRR4342137_out_2U.fastq.gz  SRR4342139_out_1U.fastq.gz  SRR4342139_out_2U.fastq.gz -o 
+    /home/silvi/results/results_fastqc/RNA_fastqc_results/RNA_trimmed
