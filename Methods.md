@@ -34,7 +34,8 @@ For the development of this project two subset of DNA and their correspondent RN
 | Published   | 09/10/2016          | 09/10/2016          |
 
 ###  **>Reads quality control**
-Before the assemble can be performed it is necessary to perform quality control of the raw data, this analysis is going to determinate if the data is good enough for the following methods as well as indicate which parts to remove so the quality of the raw data can improve. 
-For the quality control of the raw data FastQC was used. 
+Before the assemble could be performed a quality control of the raw data is necessary. This analysis determinates if the data is good enough for the following methods as well as indicate which parts could be remove, so the quality of the raw data can be improved. 
+
+For the quality control of the raw data _FastQC_ was used. 
                       
 * **FastQC**
