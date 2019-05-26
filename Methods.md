@@ -39,10 +39,12 @@ Before the assembly could be performed a quality control of the raw data is nece
 For the quality control of the raw data _FastQC_ was used. 
                       
 * **FastQC**
+     [Script](https://github.com/sbahena/Genome_Analysis/blob/master/code/FastQC.sh)
   
    **DNA_trimmed:**
 
-    >fastqc SRR4342129_1.paired.trimmed.fastq.gz  SRR4342129_2.paired.trimmed.fastq.gz SRR4342133_1.paired.trimmed.fastq.gz  
+    >fastqc SRR4342129_1.paired.trimmed.fastq.gz  SRR4342129_2.paired.trimmed.fastq.gz 
+    SRR4342133_1.paired.trimmed.fastq.gz  
     SRR4342133_2.paired.trimmed.fastq.gz -o /home/silvi/results/results_fastqc/DNA_fastqc_result
 
    **RNA_trimmed:**
