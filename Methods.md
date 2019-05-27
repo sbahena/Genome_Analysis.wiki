@@ -175,3 +175,19 @@ All protein sequences obtained by Prokka were copied to the "input" folder in th
 ###  **>Phylogenetic Tree Visualization: iTOL** 
 The tree output was transfered to a local machine and then uploaded to iTOL: https://itol.embl.de/
 Reference names where determinated with the the [file]
+
+***
+* ## **Mapping**
+
+###  **>Mapping: BWA** 
+###  **>Post-mapping analyses: Samtools** 
+
+***
+* ## **Read counting**
+###  **>Read counting: HTSeq** 
+
+***
+* ## **Expression analyses**
+###  **>Expression analyses: R** 
+
+
