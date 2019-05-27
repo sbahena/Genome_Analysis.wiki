@@ -141,7 +141,7 @@ Renamed Metabat files to avoid "." --> Renamed by: Rename rename "." "_" *.fa
 ***
 
 * ## **Annotation**
-What are the organism doing? The follow step its to map the bins to determinate their biochemical activity. The software used is Prokka.
+What are the organism doing? The follow step is to determinate the biochemical activity of the bins. The software used is Prokka.
 
 ###  **>Annotation:Prokka** 
 
@@ -155,4 +155,23 @@ Prokka is useful for annotation of prokaryotic genomes because its combination o
 
 Set values:
 
-Prokka is default for bacteria, if Archea is requared set --kingdom.
+Prokka is default for bacteria, if Archea is required set --kingdom.
+
+***
+
+* ## **Phylogenetic placement**
+One metagenomic sample can contain a large number of microbal diversity,for this reason the contruction of trees based on the core genome shared by microorganisms can give an idea of their evolutionary history.
+
+###  **>Phylogenetic Tree: Phylophan** 
+Phylophan is design for metagenomic analyses. The installation was done by clonning the GitHub to the UPPMAX home directory. The output will give reference on the Taxonomic ID of the genomes. 
+All protein sequences obtained by Prokka were copied to the "input" folder in the "Phylophan folder": nsegata-phylophlan-1d174e34b2ae
+
+[Script- SRR4342129](https://github.com/sbahena/Genome_Analysis/blob/master/code/Phylophlan_2119.sh)
+
+[Script- SRR4342133](https://github.com/sbahena/Genome_Analysis/blob/master/code/Phylophlan_2133.sh)
+
+>~/nsegata-phylophlan-1d174e34b2ae/phylophlan.py -i -t  Phylo_2133 --nproc 4
+
+###  **>Phylogenetic Tree Visualization: iTOL** 
+The tree output was transfered to a local machine and then uploaded to iTOL: https://itol.embl.de/
+Reference names where determinated with the the [file]
