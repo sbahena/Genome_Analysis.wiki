@@ -178,8 +178,25 @@ Reference names where determinated with the the [file]
 
 ***
 * ## **Mapping**
+Some applications of mapping could be to determinate the expresion of certain genes or to compare bin abundance across samples. Being the last one the application of mapping in the article. The sofware used was BWA.
 
 ###  **>Mapping: BWA** 
+
+As it is describe in the main page of BWA, it is a software package for mapping low-divergent sequences against a large reference genome. It consists of three algorithms: BWA-backtrack, BWA-SW and BWA-MEM.
+BWA-MEM was used because it has demostrate to have a higher mapping Quality MQ-> 60 max.
+
+[Script- SRR4342129](https://github.com/sbahena/Genome_Analysis/blob/master/code/BWA_2119.sh)
+
+[Script- SRR4342133](https://github.com/sbahena/Genome_Analysis/blob/master/code/BWA_2133.sh)
+
+BWA first needs to create an index:
+
+>bwa index ~/results/binning/bin_2119/bin_2119_3.fa
+
+And then it can run the mapping:
+
+>bwa mem -t 2 ~/input_bin_#.fa ~/results/results_trimming_RNA/SRR4342139_out_1P.fastq.gz  ~/results/results_trimming_RNA/SRR4342139_out_2P.fastq.gz >~/output/map_bin_#.sam
+
 ###  **>Post-mapping analyses: Samtools** 
 
 ***
