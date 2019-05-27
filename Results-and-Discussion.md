@@ -74,6 +74,17 @@ In the case of the untrimmed RNA samples (A1:SRR4342137,B1:SRR4342139), they sho
 
 ![FastQC RNA](https://github.com/sbahena/Genome_Analysis/blob/master/Results/Imagenes/Fast_RNA.jpg)
 
+As well as the following basic statistic table was obtained were the number of reads was reduced from the original RNA table.
+
+|              Measure              |          Value          |          Value          |
+|:---------------------------------:|:-----------------------:|:-----------------------:|
+| Filename                          |        SRR4342137       |        SRR4342139       |
+| File type                         | Conventional base calls | Conventional base calls |
+| Encoding                          |  Sanger / Illumina 1.9  |  Sanger / Illumina 1.9  |
+| Total Sequences                   |         1092718         |         1018269         |
+| Sequences flagged as poor quality |            0            |            0            |
+| Sequence length                   |          50-101         |          50-101         |
+| %GC                               |            44           |            44           |
 
 ###  **>DNA assembly: Megahit** 
 ###  **>Assembly evaluation: MetaQuast** 
