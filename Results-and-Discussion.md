@@ -5,7 +5,9 @@
 
 **What is the structure of a FASTQ file?**
 
+  
     FASTQ files contain information for all reads passing through a quality filter.  The file contains four lines: 
+    
     •	Sequence identifier.
     •	Sequence
     •	Quality score identifier line.
