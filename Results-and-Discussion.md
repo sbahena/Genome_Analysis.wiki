@@ -87,6 +87,44 @@ As well as the following basic statistic table was obtained were the number of r
 | %GC                               |            44           |            44           |
 
 ###  **>DNA assembly: Megahit** 
+
+**What information can you get from the plots and reports given by the assembler (if**
+**you get any)?**
+
+The following table shows the information given by MegaHit about the assemblies. 
+
+| Filename           | SRR4342129 | SRR4342133 |
+|--------------------|------------|------------|
+| Total length       | 119393312  | 143624124  |
+| N50                | 797        | 1136       |
+| Mean               | 732        | 879        |
+| number of contigs  | 162958     | 163210     |
+| Maximum length     | 128464     | 173476     |
+
+**How many contigs do you expect? How many do you obtain?**
+
+    For  the assembly in the article they utilized all the reads  producing 28,080 contigs > 3 kbp totaling 217,715,956 bp.
+
+**What is the difference between a ‘contig’ and a ‘unitig’?**
+
+Contig: There are segments of DNA overlapped and together they represent a DNA region. They are important because they give the opportunity of studying a complete genome especially if specific genes want to be analyzed.
+Unitigs: They are special kind of contigs and they are fully consistent with all the data: reads, overlaps and mate constraints. 
+
+**What is the difference between a ‘contig’ and a ‘scaffold’?**
+
+Scaffolds is a single sequence integrated for one or more contigs but it is ordered and oriented with distances assigned to the gaps between the contigs. 
+
+**What are the kmers? What kmer(s) should you use? What are the problems and benefits of choosing a small kmer? And a big kmer?**
+
+The structure od an assembly is higly based on the k-mer size. Small k-mers produce short contigs with lots of connections and large k-mers result in longer contig with fewer connections.
+For this reason, the ideal k-mer size depends on the sequence length in this case 50-101 pb as is shown in table [#FastQC]. As Bandage information page stablish, a good k-mer size for sequence with 100 pb can be k-mer ~ 60 . Megahit can conduct the assembly multiple times with different k-mers. For these assemblies 65, 75, 85,95 and 105 where used.
+As show in the following images obtained by Bandage:
+
+A)	Shows k-mer. 65, There is a long list of short reads which is normal for metagenomics but still the graph shows few dead ends.  [Imagen k mer 65](https://github.com/sbahena/Genome_Analysis/blob/master/Results/Imagenes/graph65.png)
+
+B)	K-mer 105 , Mostly consist on disconnected nodes  but still some dead ends. And these were the default values used in the article. [Imagen k mer 105](https://github.com/sbahena/Genome_Analysis/blob/master/Results/Imagenes/graph105.png)
+
+
 ###  **>Assembly evaluation: MetaQuast** 
 ***
 
