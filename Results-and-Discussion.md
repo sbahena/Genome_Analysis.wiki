@@ -86,10 +86,27 @@ As well as the following basic statistic table was obtained were the number of r
 | Sequence length                   |          50-101         |          50-101         |
 | %GC                               |            44           |            44           |
 
+
+What can generate the issues you observe in your data? Can these cause any
+problems during subsequent analyses?
+>In the case of RNA, it possible contains adaptors at the end of the sequence, and this is congruent with the FastQ graph where the quality of the sample decreases at the end of the sequence. 
+
+How many reads have been discarded after trimming?
+>SRR4342137:  1516654
+SRR4342139: 1407811
+In both cases is the 58% of the original sample. 
+
+How can this affect your future analyses and results?
+>It will improve the quality of the following step, especially the mapping because It will decrease the number of reads but will improve the degree of mappable reads.
+
+How is the quality of your data after trimming?
+>All the sequences have a value grater that Q>20, which is the Phred quality score, defining the probability that the base is incorrect. It means that Q=20 means that P=0.01, which is the minimum accepted probability. 
+
+
+
 ###  **>DNA assembly: Megahit** 
 
-**What information can you get from the plots and reports given by the assembler (if**
-**you get any)?**
+**What information can you get from the plots and reports given by the assembler?**
 
 The following table shows the information given by MegaHit about the assemblies. 
 
@@ -126,10 +143,117 @@ B)	K-mer 105 , Mostly consist on disconnected nodes  but still some dead ends. A
 
 
 ###  **>Assembly evaluation: MetaQuast** 
+
+What do measures like N50, N90, etc. mean? 
+>N50: It is the amount of all contigs from this length to greater that can cover at least half of the assembly, N90 is the same concept but for the cover of the 90% of the assembly.
+
+The tables show the total amount of contigs of each assembly that did aligned to a reference genome:
+
+![2129 ](https://github.com/sbahena/Genome_Analysis/blob/master/Results/Imagenes/MetaQ29.png)
+
+![2133 ](https://github.com/sbahena/Genome_Analysis/blob/master/Results/Imagenes/MetaQ33.png)
+
+
+
+When running metaQuast for a metagenome, it may happen that very few contigs
+map back to the reference genomes. Does that mean your assembly is bad? Why?
+>As it can be observed in the graph most of the contigs do not align to any reference genome, this is normal in metagenomics because the assembly contains genomes of uncultivated microorganism. In this case MetaQuast just used 20 reference genomes as the following tables show: 
+
+
+|                     SRR4342129                    |       |
+|:-------------------------------------------------:|-------|
+| # contigs                                         | 85355 |
+| Synechococcus_sp._WH_7803                         | 21    |
+| Formosa_algae                                     | 18    |
+| marine_gamma_proteobacterium_HTCC2080             | 15    |
+| Rhodobacteraceae_bacterium_HIMB11                 | 11    |
+| Flavobacterium_subsaxonicum_WB_4.1-42___DSM_21790 | 5     |
+| Sulfitobacter_sp._NAS-14.1                        | 5     |
+| Dasania_marina_DSM_21967                          | 4     |
+| Vibrio_sinaloensis                                | 4     |
+| endosymbiont_of_Ridgeia_piscesae                  | 3     |
+| Gimesia_maris                                     | 2     |
+| Ilumatobacter_fluminis                            | 2     |
+| Ilumatobacter_nonamiensis_YM16-303                | 2     |
+| Planctomyces_maris_DSM_8797                       | 2     |
+| Syntrophus_aciditrophicus                         | 1     |
+| Gamma_proteobacterium_BDW918                      | 1     |
+| Not_aligned                                       | 85262 |
+
+|                 SRR4342133                |       |
+|:-----------------------------------------:|-------|
+| # contigs                                 | 82290 |
+| Luminiphilus_syltensis_NOR5-1B            | 18    |
+| Ilumatobacter_fluminis                    | 15    |
+| Ilumatobacter_coccineus_YM16-304          | 12    |
+| Leisingera_caerulea_DSM_24564             | 12    |
+| Roseovarius_sp._A-2                       | 11    |
+| marine_gamma_proteobacterium_HTCC2080     | 11    |
+| Marivita_cryptomonadis                    | 9     |
+| Ilumatobacter_nonamiensis_YM16-303        | 7     |
+| Nitrospina_sp._SCGC_AAA288-L16            | 7     |
+| Aquimarina_sp._22II-S11-z7                | 6     |
+| Marixanthomonas_ophiurae                  | 6     |
+| Formosa_sp._LMG_28520                     | 5     |
+| Spongiibacter_tropicus_DSM_19543          | 4     |
+| gamma_proteobacterium_SCGC_AB-629-P17     | 4     |
+| Photobacterium_frigidiphilum              | 3     |
+| Geobacter_pickeringii                     | 2     |
+| Polaribacter_sp._MED152                   | 2     |
+| Desulfuromonas_acetoxidans_DSM_684        | 1     |
+| Porticoccus_hydrocarbonoclasticus_MCTG13d | 1     |
+| Shewanella_amazonensis_SB2B               | 1     |
+| bacterium_DY22613                         | 1     |
+| not_aligned                               | 82171 |
+
+All reference genomes that MetaQuast choose are marine bateria which is congruent with the type of sample.
+
+
 ***
 
 * ## **Binning**
 ###  **>Binning: MetaBAT** 
+| Bin         | Genome Size | # Contigs |
+|-------------|-------------|-----------|
+| Bin_2133_1  | 3237833     | 603       |
+| Bin_2133_2  | 1322133     | 54        |
+| Bin_2133_3  | 820804      | 216       |
+| Bin_2133_4  | 4787494     | 1022      |
+| Bin_2133_5  | 2565201     | 342       |
+| Bin_2133_6  | 1200416     | 186       |
+| Bin_2133_7  | 1012766     | 282       |
+| Bin_2133_8  | 3763267     | 554       |
+| Bin_2133_9  | 1153536     | 221       |
+| Bin_2133_10 | 1708450     | 248       |
+| Bin_2133_11 | 2102073     | 314       |
+| Bin_2133_12 | 224679      | 69        |
+| Bin_2133_13 | 2281412     | 546       |
+| Bin_2133_14 | 222160      | 67        |
+| Bin_2133_15 | 1984405     | 335       |
+| Bin_2133_16 | 1690097     | 55        |
+| Bin_2133_17 | 839650      | 206       |
+| Bin_2133_18 | 2486698     | 57        |
+| Bin_2133_19 | 3582413     | 317       |
+| Bin_2133_20 | 4212174     | 897       |
+| Bin_2133_21 | 950496      | 238       |
+| Total       |             | 6829      |
+
+|     Bin     | Genome Size | # Contigs |
+|:-----------:|-------------|-----------|
+| Bin_2129_1  | 255326      | 76        |
+| Bin_2129_2  | 623602      | 170       |
+| Bin_2129_3  | 920844      | 195       |
+| Bin_2129_4  | 263808      | 80        |
+| Bin_2129_5  | 833704      | 204       |
+| Bin_2129_6  | 1281674     | 241       |
+| Bin_2129_7  | 993108      | 220       |
+| Bin_2129_8  | 1490072     | 57        |
+| Bin_2129_9  | 2077637     | 367       |
+| Bin_2129_10 | 2285004     | 496       |
+| Bin_2129_11 | 2144246     | 364       |
+| Bin_2129_12 | 5375988     | 1224      |
+| Total       |             | 3694      |
+
 ###  **>Binning evaluation:CheckM** 
 ***
 
