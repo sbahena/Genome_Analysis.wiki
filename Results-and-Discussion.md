@@ -120,20 +120,20 @@ The following table shows the information given by MegaHit about the assemblies.
 
 **How many contigs do you expect? How many do you obtain?**
 
-    For  the assembly in the article they utilized all the reads  producing 28,080 contigs > 3 kbp totaling 217,715,956 bp.
+>For  the assembly in the article they utilized all the reads  producing 28,080 contigs > 3 kbp totaling 217,715,956 bp.
 
 **What is the difference between a ‘contig’ and a ‘unitig’?**
 
-Contig: There are segments of DNA overlapped and together they represent a DNA region. They are important because they give the opportunity of studying a complete genome especially if specific genes want to be analyzed.
-Unitigs: They are special kind of contigs and they are fully consistent with all the data: reads, overlaps and mate constraints. 
+>Contig: There are segments of DNA overlapped and together they represent a DNA region. They are important because they give the opportunity of studying a complete genome especially if specific genes want to be analyzed.
+>Unitigs: They are special kind of contigs and they are fully consistent with all the data: reads, overlaps and mate constraints. 
 
 **What is the difference between a ‘contig’ and a ‘scaffold’?**
 
-Scaffolds is a single sequence integrated for one or more contigs but it is ordered and oriented with distances assigned to the gaps between the contigs. 
+>Scaffolds is a single sequence integrated for one or more contigs but it is ordered and oriented with distances assigned to the gaps between the contigs. 
 
 **What are the kmers? What kmer(s) should you use? What are the problems and benefits of choosing a small kmer? And a big kmer?**
 
-The structure od an assembly is higly based on the k-mer size. Small k-mers produce short contigs with lots of connections and large k-mers result in longer contig with fewer connections.
+>The structure od an assembly is higly based on the k-mer size. Small k-mers produce short contigs with lots of connections and large k-mers result in longer contig with fewer connections.
 For this reason, the ideal k-mer size depends on the sequence length in this case 50-101 pb as is shown in table [#FastQC]. As Bandage information page stablish, a good k-mer size for sequence with 100 pb can be k-mer ~ 60 . Megahit can conduct the assembly multiple times with different k-mers. For these assemblies 65, 75, 85,95 and 105 where used.
 As show in the following images obtained by Bandage:
 
@@ -213,6 +213,11 @@ All reference genomes that MetaQuast choose are marine bateria which is congruen
 
 * ## **Binning**
 ###  **>Binning: MetaBAT** 
+The following tables summarize the results from MetaBAT.
+For the sample SRR4342129, 11 Bins were found and for SRR4342133, 21 bins were found.
+Each bin is a possible genome for an specific microorganism. 
+
+
 | Bin         | Genome Size | # Contigs |
 |-------------|-------------|-----------|
 | Bin_2133_1  | 3237833     | 603       |
@@ -254,7 +259,23 @@ All reference genomes that MetaQuast choose are marine bateria which is congruen
 | Bin_2129_12 | 5375988     | 1224      |
 | Total       |             | 3694      |
 
+If the total number of contigs from the bins it's compared to the number of contigs in the assembly the number reduces significatly and this is because in Metagenomics the assemblies tend to have a great number of short contigs.
+
 ###  **>Binning evaluation:CheckM** 
+
+Results of CheckM can be found in:
+[CheckM 2133](https://github.com/sbahena/Genome_Analysis/blob/master/code/CheckM_2133.out)
+[CheckM 2129](https://github.com/sbahena/Genome_Analysis/blob/master/code/CheckM_2129.out)
+
+From this results, contamination and completness were evaluated. In the article a completeness < 80% was required as well as a contamination >10% to keep the analysis of the bins. 
+
+In case of  SRR4342129, just one bin completes these parameters, and it Bin_2.
+
+![2129](https://github.com/sbahena/Genome_Analysis/blob/master/Results/Imagenes/CheckM29.png)
+
+In case of  SRR4342133, five bins complete these parameters.
+![2129](https://github.com/sbahena/Genome_Analysis/blob/master/Results/Imagenes/CheckM33.png)
+
 ***
 
 * ## **Annotation**
