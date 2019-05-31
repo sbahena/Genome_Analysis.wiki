@@ -273,7 +273,7 @@ In case of  SRR4342129, just one bin completes these parameters, and it Bin_2.
 
 ![2129](https://github.com/sbahena/Genome_Analysis/blob/master/Results/Imagenes/CheckM29.png)
 
-In case of  SRR4342133, five bins complete these parameters.
+In case of  SRR4342133, five bins complete these parameters. Bin 19, has the best score.
 ![2129](https://github.com/sbahena/Genome_Analysis/blob/master/Results/Imagenes/CheckM33.png)
 
 ***
