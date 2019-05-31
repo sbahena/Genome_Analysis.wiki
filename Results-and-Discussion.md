@@ -340,9 +340,29 @@ Both RNA samples were aligned to the reference bin genome and the results are sh
 
 ***
 
-* ## **Read counting**
+* ## **Read counting and Expression analyses**
 ###  **>Read counting: HTSeq** 
 
+For the obtained output from Htseq, the EC identification of the recognize protein was obtained and KEGG was used to get possible pathways.
+
+Protein Mapping for bin 2, of SRR4342129:
+
+![](https://github.com/sbahena/Genome_Analysis/blob/master/Results/Imagenes/Pathway29.png)
+
+Protein Mapping for bin 19, of SRR4342133:
+![](https://github.com/sbahena/Genome_Analysis/blob/master/Results/Imagenes/Pathway33.png)
+
+After this, a more specific metabolic process was mapped.
+Nitrogen metabolism
+Bin 2:
+![](https://github.com/sbahena/Genome_Analysis/blob/master/Results/Imagenes/meta29.png)
+
+Bin 19:
+![](https://github.com/sbahena/Genome_Analysis/blob/master/Results/Imagenes/meta33.png)
+
+For Bin 19, more proteins are expressed, and this could be related to the location the sample was taken. In an area were oxygen is limited, other metabolic pathways must be used for the microorganisms.
+
+To determinate this more in-depth analysis needs to be done because proteins can be used to better locate the phylogenetic placement of the uncultured microorganisms and define their metabolic activity.
+
+
 ***
-* ## **Expression analyses**
-###  **>Expression analyses: R** 
