@@ -280,15 +280,63 @@ In case of  SRR4342133, five bins complete these parameters. Bin 19, has the bes
 
 * ## **Annotation**
 ###  **>Annotation:Prokka** 
+
+
+The tables show the results of the selected bins for both assemblies. Prokka,  predict genes by functional and structural annotation. And then these outputs can be used to determinate more specific taxonomic classification and metabolic processes.
+
+
+
+| Prokka Output  2133 |         |         |         |         |         |
+|---------------------|---------|---------|---------|---------|---------|
+| Bin                 | 5       | 10      | 16      | 18      | 19      |
+| Contigs             | 342     | 248     | 55      | 57      | 317     |
+| Bases               | 2565201 | 1708450 | 1690097 | 2486698 | 3582413 |
+| Repeat Region       | 1       | 0       | 0       | 1       | 0       |
+| rRNA                | 0       | 1       | 2       | 1       | 2       |
+| Gene                | 2389    | 1613    | 1558    | 2466    | 2837    |
+| CDS                 | 2357    | 1578    | 1516    | 2426    | 2787    |
+| tRNA                | 31      | 1       | 39      | 1       | 47      |
+
+| Prokka Output 2129 |         |
+|--------------------|:-------:|
+| Bin                |    2    |
+| Contigs            |    57   |
+| Bases              | 1490072 |
+| Repeat Region      |    1    |
+| rRNA               |    1    |
+| Gene               |   1300  |
+| CDS                |   1256  |
+| tRNA               |    43   |
+
+
+
 ***
 
 * ## **Phylogenetic placement**
 ###  **>Phylogenetic Tree: Phylophan** 
-###  **>Phylogenetic Tree Visualization: iTOL** 
+Phylophan placed the selected bins in the tree of life so close related microorganism could be identify. 
+![tree](https://github.com/sbahena/Genome_Analysis/blob/master/Results/Imagenes/Phylophan.png)
+
+The results are congruent with the possible taxonomic identification that CheckM gives. 
+
+![checkM29](https://github.com/sbahena/Genome_Analysis/blob/master/Results/Imagenes/Phylo29.png)
+![checkM29](https://github.com/sbahena/Genome_Analysis/blob/master/Results/Imagenes/Phylo33.png)
 ***
+
 * ## **Mapping**
 ###  **>Mapping: BWA** 
-###  **>Post-mapping analyses: Samtools**
+|     Bin    | Genes | Hypotetical Proteins | Recognize Proteins |
+|:----------:|:-----:|:--------------------:|:------------------:|
+| SRR4342133 |       |                      |                    |
+|      5     |  2357 |         1267         |         702        |
+|     16     |  1558 |          895         |         413        |
+|     18     |  2466 |         1878         |         448        |
+|     19     |  2787 |         2524         |         170        |
+| SRR4342129 |       |                      |                    |
+|      2     |  1300 |          872         |         208        |
+
+Both RNA samples were aligned to the reference bin genome and the results are shown in the table above. For example for bin 19 , it had a total #Genes of 2787 from which RNA just aligned to 1090 genes. This indicates the genes that are active as well of it's expresion level.
+
 
 ***
 
