@@ -19,3 +19,6 @@ Concepts:
 * Linages of bacterioplackton are poorly understood.
 * Generates deleterious effects on ecology and economics.
 
+**Project:**
+
+![](https://github.com/sbahena/Genome_Analysis/blob/master/Results/Imagenes/workflow.png)
