@@ -1,0 +1,2 @@
+This project helped to get familiarized with bioinformatic tools more specific for the performance of metagenomics analysis. 
+The results obtained, and the organism identified are congruent with the once given in the study article. Differences can be found in the difference of samples that this project was based on, 2 samples out of the 6 samples used in the original article. More analysis is needed to determinate more specific biological pathways.  
